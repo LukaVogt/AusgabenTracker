@@ -1,5 +1,6 @@
 package com.luka.ausgabentracker
 
+import android.icu.util.Currency
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -11,6 +12,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -25,7 +27,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             AusgabenTrackerTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
+                    Manager(
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -35,18 +37,36 @@ class MainActivity : ComponentActivity() {
 }
 
 enum class Screen{
-    Overview,
+    OVERVIEW,
+    AddExpense
 }
 
 @Composable
-fun Greeting( modifier: Modifier = Modifier) {
+fun Manager( modifier: Modifier = Modifier) {
 
-    var currentScreen by remember { mutableStateOf(Screen.Overview) }
+    var currentScreen by remember { mutableStateOf(Screen.AddExpense) }
+
+    val expenseList = remember { mutableStateListOf(
+        Expense("Miete", 1500)
+    ) }
 
     when(currentScreen){
 
-        Screen.Overview -> {
-            OverView()
+        Screen.OVERVIEW -> {
+            OverView(
+                expenseList = expenseList,
+                onNavigateToAddExpenseScreen = {currentScreen = Screen.AddExpense}
+            )
+        }
+
+        Screen.AddExpense -> {
+            AddExpense(
+                expenseList = expenseList,
+                onAddExpense = { expense ->
+                    expenseList.add(expense)
+                },
+                onNavigateToOverViewScreen = { currentScreen = Screen.OVERVIEW}
+            )
         }
     }
 
