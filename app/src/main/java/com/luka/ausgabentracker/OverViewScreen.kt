@@ -2,6 +2,7 @@ package com.luka.ausgabentracker
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -19,9 +20,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.items
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.res.fontResource
 
 @Composable
 fun OverView(
+    newSalary: Int,
+    onDeleteExpense: (Expense) -> Unit,
     onNavigateToAddExpenseScreen: () -> Unit,
     expenseList: List<Expense>,
     modifier: Modifier = Modifier
@@ -31,7 +39,8 @@ fun OverView(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .fillMaxSize()
+            .fillMaxWidth()
+            .fillMaxSize(0.9f)
     ) {
 
         Spacer(modifier = Modifier.height(80.dp))
@@ -40,10 +49,17 @@ fun OverView(
 
         Spacer(modifier = Modifier.height(40.dp))
 
+        Text(
+            text = "Einkommen: $newSalary",
+            fontSize = 25.sp
+        )
+
+        Spacer(modifier = Modifier.height(40.dp))
+
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
-                .weight(0.9f)
+                .weight(0.7f)
 
         ) {
             items(expenseList) { expense ->
@@ -53,23 +69,42 @@ fun OverView(
                         .fillMaxWidth(0.9f)
                         .height(100.dp)
                 ) {
-                    Column(
-                        modifier = Modifier.fillMaxSize(),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.Center
-                    ) {
-                        Row(
 
+                    Box(){
+
+                        Column(
+                            modifier = Modifier.fillMaxSize(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
                         ) {
-                            Text(text = expense.title)
 
-                            Spacer(modifier = Modifier.width(50.dp))
+                            Row(
 
-                            Text(text = "${expense.price}€")
+                            ) {
+
+                                Text(text = expense.title)
+
+                                Spacer(modifier = Modifier.width(50.dp))
+
+                                Text(text = "${expense.price}€")
+
+                            }
+
 
                         }
 
+                        Button(
+                            onClick = {
+                                onDeleteExpense(expense)
+
+                            },
+                            modifier = Modifier
+                                .align(Alignment.TopEnd)
+                        ) {
+                            Text(text = "-", fontSize = 20.sp)
+                        }
                     }
+
                 }
             }
 

@@ -1,6 +1,5 @@
 package com.luka.ausgabentracker
 
-import android.icu.util.Currency
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -8,16 +7,14 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.rememberDateRangePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
 import com.luka.ausgabentracker.ui.theme.AusgabenTrackerTheme
 
 class MainActivity : ComponentActivity() {
@@ -38,13 +35,16 @@ class MainActivity : ComponentActivity() {
 
 enum class Screen{
     OVERVIEW,
-    AddExpense
+    ADDEXPENSE,
+    SALARY,
 }
 
 @Composable
 fun Manager( modifier: Modifier = Modifier) {
 
-    var currentScreen by remember { mutableStateOf(Screen.AddExpense) }
+    var currentScreen by remember { mutableStateOf(Screen.OVERVIEW) }
+    var newSalary by remember { mutableStateOf(0) }
+
 
     val expenseList = remember { mutableStateListOf(
         Expense("Miete", 1500)
@@ -54,18 +54,29 @@ fun Manager( modifier: Modifier = Modifier) {
 
         Screen.OVERVIEW -> {
             OverView(
+                newSalary = newSalary,
                 expenseList = expenseList,
-                onNavigateToAddExpenseScreen = {currentScreen = Screen.AddExpense}
+                onNavigateToAddExpenseScreen = {currentScreen = Screen.ADDEXPENSE},
+                onDeleteExpense = {expense ->
+                    expenseList.remove(expense)
+                }
             )
         }
-
-        Screen.AddExpense -> {
+        Screen.ADDEXPENSE -> {
             AddExpense(
                 expenseList = expenseList,
                 onAddExpense = { expense ->
                     expenseList.add(expense)
                 },
                 onNavigateToOverViewScreen = { currentScreen = Screen.OVERVIEW}
+            )
+        }
+        Screen.SALARY -> {
+            Salary(
+                onNavigateToOverView = {salary ->
+                    newSalary = salary
+
+                    currentScreen = Screen.OVERVIEW}
             )
         }
     }

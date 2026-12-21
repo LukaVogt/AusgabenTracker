@@ -37,14 +37,16 @@ fun AddExpense(
 
         OutlinedTextField(
             value = expenseTitle,
-            onValueChange = {expenseTitle = it}
+            onValueChange = {expenseTitle = it},
+            label = {Text(text = "Fixkost name ")}
         )
 
         Spacer(modifier = Modifier.height(100.dp))
 
         OutlinedTextField(
             value = expensePrice,
-            onValueChange = {expensePrice = it}
+            onValueChange = {expensePrice = it},
+            label = {Text(text = "Kosten (in €)")}
         )
 
 
