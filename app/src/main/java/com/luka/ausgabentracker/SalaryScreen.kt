@@ -61,21 +61,24 @@ fun Salary(
 
         Spacer(modifier = Modifier.height(100.dp))
 
-        Button(
-            onClick = {
-                salary = userSalary.toIntOrNull()?: 0
+        if(userSalary.isNotEmpty()){
+            Button(
+                onClick = {
+                    salary = userSalary.toIntOrNull()?: 0
 
-                onNavigateToOverView(salary)
+                    onNavigateToOverView(salary)
 
-            },
-            modifier = Modifier
-                .height(50.dp)
-                .width(200.dp)
-        ) {
-            Text(
-                text = "Bestätigen"
-            )
+                },
+                modifier = Modifier
+                    .height(50.dp)
+                    .width(200.dp)
+            ) {
+                Text(
+                    text = "Bestätigen"
+                )
+            }
         }
+
     }
 
 }

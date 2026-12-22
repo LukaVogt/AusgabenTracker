@@ -42,8 +42,10 @@ enum class Screen{
 @Composable
 fun Manager( modifier: Modifier = Modifier) {
 
-    var currentScreen by remember { mutableStateOf(Screen.OVERVIEW) }
+    var currentScreen by remember { mutableStateOf(Screen.SALARY) }
     var newSalary by remember { mutableStateOf(0) }
+    var newTotal by remember { mutableStateOf(0) }
+
 
 
     val expenseList = remember { mutableStateListOf(
@@ -56,7 +58,7 @@ fun Manager( modifier: Modifier = Modifier) {
             OverView(
                 newSalary = newSalary,
                 expenseList = expenseList,
-                onNavigateToAddExpenseScreen = {currentScreen = Screen.ADDEXPENSE},
+                onNavigateToAddExpenseScreen = { currentScreen = Screen.ADDEXPENSE},
                 onDeleteExpense = {expense ->
                     expenseList.remove(expense)
                 }

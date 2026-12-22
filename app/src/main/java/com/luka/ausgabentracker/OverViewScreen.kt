@@ -20,11 +20,16 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.fontResource
+import java.math.MathContext
 
 @Composable
 fun OverView(
@@ -50,7 +55,7 @@ fun OverView(
         Spacer(modifier = Modifier.height(40.dp))
 
         Text(
-            text = "Einkommen: $newSalary",
+            text = "Einkommen: $newSalary€",
             fontSize = 25.sp
         )
 
@@ -64,11 +69,16 @@ fun OverView(
         ) {
             items(expenseList) { expense ->
 
+
                 Card(
                     modifier = Modifier
                         .fillMaxWidth(0.9f)
                         .height(100.dp)
                 ) {
+
+                    var percentage by remember { mutableStateOf((expense.price.toDouble() / newSalary) * 100) }
+
+
 
                     Box(){
 
@@ -88,6 +98,10 @@ fun OverView(
 
                                 Text(text = "${expense.price}€")
 
+                                Spacer(modifier = Modifier.width(50.dp))
+
+                                Text(text = "~ ${percentage.toDouble().toBigDecimal(MathContext(3))}%")
+
                             }
 
 
@@ -98,6 +112,7 @@ fun OverView(
                                 onDeleteExpense(expense)
 
                             },
+                            colors = ButtonDefaults.buttonColors(containerColor = Color.Red),
                             modifier = Modifier
                                 .align(Alignment.TopEnd)
                         ) {
@@ -109,6 +124,7 @@ fun OverView(
             }
 
         }
+
 
         Button(
             onClick = {

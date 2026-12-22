@@ -56,6 +56,7 @@ fun AddExpense(
 
             Button(
                 onClick = {
+
                     val expensePriceFormat = expensePrice.toIntOrNull() ?: 0
                     onAddExpense(Expense(expenseTitle, expensePriceFormat))
                     onNavigateToOverViewScreen()
